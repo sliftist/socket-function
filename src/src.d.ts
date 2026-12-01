@@ -1,4 +1,4 @@
-/// <reference path="./node_modules/typenode/index.d.ts" />
+/// <reference types="typenode" />
 
 export { };
 

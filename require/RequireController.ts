@@ -1,4 +1,4 @@
-/// <reference path="../../typenode/index.d.ts" />
+/// <reference types="typenode" />
 import debugbreak from "debugbreak";
 import fs from "fs";
 import { SocketFunction } from "../SocketFunction";

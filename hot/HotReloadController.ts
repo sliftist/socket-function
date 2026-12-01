@@ -1,4 +1,4 @@
-/// <reference path="../../typenode/index.d.ts" />
+/// <reference types="typenode" />
 /// <reference path="../require/RequireController.ts" />
 module.allowclient = true;
 
