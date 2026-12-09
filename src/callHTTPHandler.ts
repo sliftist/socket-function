@@ -62,6 +62,13 @@ export function getCurrentHTTPRequest(): http.IncomingMessage | undefined {
     return requests.get(SocketFunction.getCaller());
 }
 
+function embedderPolicyFor(request: http.IncomingMessage) {
+    if (SocketFunction.COEP !== "credentialless") return SocketFunction.COEP;
+    let userAgent = request.headers["user-agent"] || "";
+    let isWebKit = userAgent.includes("AppleWebKit/") && !userAgent.includes("Chrome/");
+    return isWebKit ? "require-corp" : SocketFunction.COEP;
+}
+
 export async function httpCallHandler(request: http.IncomingMessage, response: http.ServerResponse) {
     try {
         // Always set x-frame-options, to prevent iframe embedding click hijacking
@@ -79,7 +86,7 @@ export async function httpCallHandler(request: http.IncomingMessage, response: h
         {
             response.setHeader("Strict-Transport-Security", "max-age=63072000; includeSubDomains; preload");
             response.setHeader("Cross-Origin-Opener-Policy", SocketFunction.COOP);
-            response.setHeader("Cross-Origin-Embedder-Policy", SocketFunction.COEP);
+            response.setHeader("Cross-Origin-Embedder-Policy", embedderPolicyFor(request));
 
             let origin = request.headers.origin;
             if (!origin && request.headers.referer) {
@@ -114,7 +121,7 @@ export async function httpCallHandler(request: http.IncomingMessage, response: h
                 response.setHeader("Cross-Origin-Resource-Policy", "same-site");
             }
 
-            response.setHeader("Vary", "Origin, Access-Control-Request-Headers");
+            response.setHeader("Vary", "Origin, Access-Control-Request-Headers, User-Agent");
             response.setHeader("Access-Control-Allow-Origin", allowed ? origin : "");
 
             // Browsers reject Allow-Credentials combined with a "*" origin, so don't emit that pair
