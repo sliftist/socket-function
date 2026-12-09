@@ -1,4 +1,3 @@
-/// <reference path="../../typenode/index.d.ts" />
 /// <reference path="../require/RequireController.d.ts" />
 /** Enables some hot reload functionality.
  *      - Triggers a refresh clientside

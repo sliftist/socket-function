@@ -224,7 +224,6 @@ declare module "socket-function/SocketFunctionTypes" {
 }
 
 declare module "socket-function/hot/HotReloadController" {
-    /// <reference path="../../typenode/index.d.ts" />
     /// <reference path="../require/RequireController.d.ts" />
     /** Enables some hot reload functionality.
      *      - Triggers a refresh clientside
@@ -319,7 +318,6 @@ declare module "socket-function/require/CSSShim" {
 }
 
 declare module "socket-function/require/RequireController" {
-    /// <reference path="../../typenode/index.d.ts" />
     /// <reference types="node" />
     /// <reference types="node" />
     declare global {
@@ -1525,7 +1523,7 @@ declare module "socket-function/src/sniTest" {
 }
 
 declare module "socket-function/src/src" {
-    /// <reference path="./node_modules/typenode/index.d.ts" />
+    /// <reference types="typenode" />
 
     export { };
 
